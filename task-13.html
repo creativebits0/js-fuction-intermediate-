@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Wallet Management</title>
+</head>
+
+<body>
+    <h1>Digital Wallet Management</h1>
+
+    <script>
+
+        let walletBalance = 5000;
+        let transferAmount = 4000;
+
+        function balanceCalculate(balance, amount) {
+
+            let charge = 25;
+            let remainingBalance = 0;
+
+            if (balance >= amount + charge) {
+
+                if (amount > 0) {
+                    remainingBalance = balance - amount - charge;
+
+                    console.log("Transfer Status : Successful");
+                    console.log("Transfer Amount : Rs. " + amount);
+                    console.log("Transfer Fee    : Rs. " + charge);
+
+                    return remainingBalance;
+                }
+                else {
+                    console.log("Invalid transfer amount");
+                    return balance;
+
+                }
+
+            } else {
+
+                console.log("Insufficient wallet balance");
+                return balance;
+            }
+        }
+
+        let remainingAmount = balanceCalculate(walletBalance, transferAmount);
+
+        console.log("Remaining Balance : Rs. " + remainingAmount);
+    </script>
+</body>
+
+</html>

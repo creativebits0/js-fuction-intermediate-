@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Lighting System</title>
+</head>
+
+<body>
+    <h1>Smart Home Lighting System</h1>
+
+    <script>
+
+        let brightness = 80;
+
+        function turnOnLights() {
+            console.log("Room is dark. Lights are turned ON");
+        }
+
+        function turnOffLights() {
+            console.log("Room is bright. Lights are turned OFF");
+        }
+
+        function checkBrightness(brightness, turnOn, turnOff) {
+
+            if (brightness < 50) {
+                turnOn();
+            }
+            else {
+                turnOff();
+            }
+        }
+
+        checkBrightness(brightness, turnOnLights, turnOffLights);
+
+    </script>
+</body>
+
+</html>

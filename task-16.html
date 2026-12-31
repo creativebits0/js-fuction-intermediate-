@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Land Calculator</title>
+</head>
+
+<body>
+
+    <h1>Agricultural Land Calculator</h1>
+
+    <script>
+        let width = 10;
+        let length = 20;
+
+        function area() {
+
+            let area = width * length;
+
+            return area;
+        }
+
+        function estimatedHarvest(areaInMetre) {
+            let perMetreHarvest = 3;
+
+            let estimatedProduces = areaInMetre * perMetreHarvest;
+
+            return estimatedProduces;
+        }
+
+        let areaOfLand = area();
+
+        console.log("Total area is : " + areaOfLand + " m\u00B2");
+        let estimatedHarvestAmount = estimatedHarvest(areaOfLand);
+
+        console.log("Estimated Harvest amount is : " + estimatedHarvestAmount + " kg");
+
+
+    </script>
+</body>
+
+</html>

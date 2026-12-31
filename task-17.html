@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Aquarium Water Management</title>
+</head>
+
+<body>
+
+    <h1> Aquarium Water Management</h1>
+
+    <script>
+        let noOfTanks = 5;
+        let waterInStock = 360;
+
+        function checkEnoughWater(estimatedWater, waterStock) {
+
+            return estimatedWater <= waterStock;
+        }
+
+        function warningDisplay(notification) {
+
+            if (notification === true) {
+                console.log("Water is enough");
+            } else {
+                console.log("Warning: Water is not enough");
+            }
+        }
+
+        function estimatedWater(noOfTanks, waterInStock, callback) {
+
+            let waterNeededForATank = 40;
+
+            let estimatedRequiredWater = waterNeededForATank * noOfTanks;
+
+            console.log("Estimated Water Required : " + estimatedRequiredWater + " litres");
+            console.log("Available Water          : " + waterInStock + " litres");
+
+            let checkWater = checkEnoughWater(estimatedRequiredWater, waterInStock);
+
+            callback(checkWater);
+        }
+
+        estimatedWater(noOfTanks, waterInStock, warningDisplay);
+    </script>
+</body>
+
+</html>

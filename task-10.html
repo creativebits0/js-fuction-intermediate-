@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatic Backup System</title>
+</head>
+
+<body>
+    <h1>Automatic Backup System</h1>
+
+    <script>
+        let backUpDbName = "eCommerce_db";
+
+        function backupDatabase(dbName, callback) {
+
+            if (dbName === "") {
+                callback(dbName, false);
+                return;
+            }
+
+            console.log("Backup completed for " + dbName);
+
+            callback(dbName, true);
+        }
+
+        function backupStatus(name, status) {
+
+            if (status) {
+                console.log("Backup Status  : Successful");
+                console.log("Database Name  : " + name);
+            } else {
+                console.log("Backup Status  : Failed");
+            }
+        }
+
+        backupDatabase(backUpDbName, backupStatus);
+
+    </script>
+</body>
+
+</html>

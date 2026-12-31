@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Cinema Seat Availability</title>
+</head>
+
+<body>
+    <h1> Cinema Seat Availability</h1>
+
+    <script>
+
+        let category = "balcony";
+        let qty = 5;
+
+        function seatCategory(category) {
+
+            if (category === "normal") {
+                return 800;
+            }
+            else if (category === "balcony") {
+                return 1200;
+            }
+            else if (category === "vip") {
+                return 2000;
+            }
+            else {
+                return 0;
+            }
+        }
+
+        function totalBookingAmount(categoryAmount, qty) {
+
+            if (categoryAmount === 0 || qty <= 0) {
+                console.log("Invalid category or quantity");
+                return;
+            }
+
+            let totalAmount = categoryAmount * qty;
+
+            console.log("Total booking amount : Rs. " + totalAmount);
+        }
+
+        let categoryAmount = seatCategory(category);
+
+        if (categoryAmount > 0) {
+
+            console.log("Seat Category        : " + category);
+            console.log("Price per Seat       : Rs. " + categoryAmount);
+
+            totalBookingAmount(categoryAmount, qty);
+        }
+        else {
+            console.log("Invalid Category");
+        }
+
+
+    </script>
+</body>
+
+</html>

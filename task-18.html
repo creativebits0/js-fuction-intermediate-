@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newspaper Subscription Management</title>
+</head>
+
+<body>
+    <h1>Newspaper Subscription Management</h1>
+
+    <script>
+
+        let charge = 40;
+
+        let deliveryDays = 30;
+        let newspapersPerDay = 2;
+
+        function calculateMonthlyCost(days, newspapers) {
+
+            let pricePerNewspaper = 40;
+            let totalNewspapers = days * newspapers
+            let monthlyCost = totalNewspapers * pricePerNewspaper;
+
+            return monthlyCost;
+        }
+
+        let subscriptionCost = calculateMonthlyCost(deliveryDays, newspapersPerDay);
+
+        console.log("Delivery Days       : " + deliveryDays);
+        console.log("Newspapers Per Day  : " + newspapersPerDay);
+        console.log("Total Monthly Cost  : Rs. " + subscriptionCost);
+        
+    </script>
+</body>
+
+</html>

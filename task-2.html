@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Reservation System</title>
+</head>
+
+<body>
+
+    <h1>Railway Reservation System</h1>
+
+    <script>
+        let requestedSeatCount = 12;
+        let availableSeats = 120;
+
+        let checkAvailability = (available, requested)=> {
+
+            if (available >= requested) {
+
+                console.log(requested + " seats are successfully booked");
+
+                let updatedSeats = available - requested;
+
+                return updatedSeats;
+
+            } else {
+
+                console.log("Seats are not available");
+
+                return available;
+            }
+        }
+
+        let displayRemainingSeats = (remaining)=> {
+            console.log("Remaining Seats : " + remaining);
+        }
+
+        availableSeatsCount = checkAvailability(availableSeats, requestedSeatCount);
+
+        displayRemainingSeats(availableSeatsCount);
+
+    </script>
+</body>
+
+</html>

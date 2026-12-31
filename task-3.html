@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Daily Transaction Limit</title>
+</head>
+
+<body>
+    <h1>ATM Daily Transaction Limit</h1>
+
+    <script>
+   
+        let balance = 50000;
+        let allowedWithdraw = 100000;
+        let withdrawalAmount = 20000;
+
+        let transactions = [
+            { date: "2026-12-27", amount: 5000 },
+            { date: "2026-12-28", amount: 20000 },
+            { date: "2026-12-29", amount: 10000 },
+            { date: "2026-12-29", amount: 65000 },
+            { date: "2026-12-31", amount: 5000 },
+            { date: "2026-12-31", amount: 5000 }
+        ];
+
+        function findDate() {
+
+            let today = new Date();
+
+            let year = today.getFullYear();
+            let month = String(today.getMonth() + 1).padStart(2, "0");
+            let day = String(today.getDate()).padStart(2, "0");
+
+            return year + "-" + month + "-" + day;
+        }
+
+        function calculateTodayWithdrawal(today) {
+
+            let todayWithdrawnAmount = 0;
+            for (let transaction of transactions) {
+                if (transaction.date === today) {
+                    todayWithdrawnAmount += transaction.amount;
+                }
+            }
+
+            return todayWithdrawnAmount;
+        }
+
+        function checkRemaining(todayWithdrawnAmount) {
+
+            let remaining = allowedWithdraw - todayWithdrawnAmount;
+
+            return remaining;
+        }
+
+        function updateBalance(remaining, todayWithdrawnAmount) {
+
+            if (balance >= withdrawalAmount && remaining >= withdrawalAmount && withdrawalAmount > 0) {
+
+                balance = balance - withdrawalAmount;
+
+                todayWithdrawnAmount = todayWithdrawnAmount + withdrawalAmount;
+
+                transactions.push({ date: findDate(), amount: withdrawalAmount });
+                // console.log(transactions);
+
+                console.log("Withdrawal successful");
+                console.log("Balance : " + balance);
+                console.log("Today's withdrawal : " + todayWithdrawnAmount);
+                console.log("Remaining daily limit : " + (allowedWithdraw - todayWithdrawnAmount));
+
+            } else {
+
+                console.log("Withdrawal not allowed");
+            }
+        }
+
+        function processWithdrawal() {
+
+            let today = findDate();
+
+            let todayWithdrawnAmount = calculateTodayWithdrawal(today);
+
+            let remaining = checkRemaining(todayWithdrawnAmount);
+
+            console.log("Today's date : " + today);
+            console.log("Previously withdrawn : " + todayWithdrawnAmount);
+
+            updateBalance(remaining, todayWithdrawnAmount);
+        }
+
+        processWithdrawal();
+
+    </script>
+</body>
+
+</html>

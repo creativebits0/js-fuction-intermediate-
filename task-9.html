@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Access Control</title>
+</head>
+
+<body>
+    <h1>Security Access Control</h1>
+
+
+    <script>
+
+        let authorizedEmpIds = [
+            { empId: 1, isActive: true },
+            { empId: 2, isActive: false },
+            { empId: 3, isActive: true },
+            { empId: 4, isActive: false },
+            { empId: 5, isActive: false },
+            { empId: 6, isActive: true },
+        ];
+        let employeeId = 5;
+
+        function authorize() {
+            console.log("Access is Authorized");
+        }
+
+        function unAuthorized() {
+            console.log("Access is Denied");
+        }
+
+        function checkAccess(authorizedEmpIds, employeeId, callback) {
+            for (let authorizedEmpId of authorizedEmpIds) {
+                let checkId = authorizedEmpId.empId;
+                let isActive = authorizedEmpId.isActive;
+
+                if (checkId === employeeId) {
+                    if (isActive) {
+                        callback("authorized");
+                    } else {
+                        callback("denied");
+                    }
+                    return;
+                }
+
+            }
+
+            // callback("denied");
+        }
+
+        let displayStatus = (status) => {
+            if (status === "authorized") {
+                authorize();
+            } else {
+                unAuthorized();
+            }
+        };
+
+        checkAccess(authorizedEmpIds, employeeId, displayStatus);
+
+
+    </script>
+</body>
+
+</html>

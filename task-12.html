@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Employee Working Hours Tracker</title>
+</head>
+
+<body>
+    <h1> Employee Working Hours Tracker</h1>
+
+    <script>
+
+        let workingHours = 12;
+
+        function checkWorkingHour() {
+
+            let overTime = 0;
+
+            if (workingHours > 8) {
+                overTime = workingHours - 8;
+            }
+
+            return overTime;
+        }
+
+        function overTimeCalculate(checkWorkingHour) {
+
+            let overTimePayment = 0;
+            let perHourPayment = 500;
+
+            let overTime = checkWorkingHour();
+
+            overTimePayment = overTime * perHourPayment;
+
+            return overTimePayment;
+        }
+
+        let totalOverTimePayment = overTimeCalculate(checkWorkingHour);
+
+        console.log("Working Hours     : " + workingHours);
+        console.log("Overtime Hours    : " + checkWorkingHour());
+        console.log("Overtime Payment  : Rs. " + totalOverTimePayment);
+
+    </script>
+</body>
+
+</html>

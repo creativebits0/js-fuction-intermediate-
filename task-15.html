@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software License Validation</title>
+</head>
+
+<body>
+    <h1>Software License Validation</h1>
+
+    <script>
+        let licenseExpiryDate = new Date("2026-12-27");
+        licenseExpiryDate.setHours(0,0,0,0);
+        
+        let today = new Date();
+        today.setHours(0,0,0,0);
+
+        function validateLicense(expiryDate, validCallback, expiredCallback) {
+
+            if (expiryDate >= today) {
+                validCallback();
+            } else {
+                expiredCallback();
+            }
+        }
+
+        function valid() {
+            console.log("License is valid. Software can be used. ");
+        }
+
+        function expired() {
+            console.log("License is Expired. Plese renew it.");
+        }
+
+        validateLicense(licenseExpiryDate, valid, expired);
+
+    </script>
+</body>
+
+</html>

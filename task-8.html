@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online File Upload System</title>
+</head>
+
+<body>
+    <h1>Online File Upload System</h1>
+
+    <script>
+
+        let fileSize = 12; 
+        let maxFileSize = 10;
+
+        function uploadSuccess() {
+            console.log("File uploaded successfully");
+        }
+
+        function uploadError() {
+            console.log("Invalid file size");
+        }
+
+        function checkFileSize(size, callback) {
+            if (size > 0 && size <= maxFileSize) {
+                callback("success");
+
+            } else {
+                callback("error");
+            }
+        }
+
+        let uploadNotification = (status) => {
+            if (status === "success") {
+                uploadSuccess();
+
+            } else {
+                uploadError();
+            }
+        }
+
+        checkFileSize(fileSize, uploadNotification);
+
+    </script>
+</body>
+
+</html>

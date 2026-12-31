@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Queue Management</title>
+</head>
+
+<body>
+    <h1>Digital Queue Management</h1>
+
+    <script>
+
+        let queueNumbers = [1, 2, 3, 4];
+
+        function callNumber(generatedNumber) {
+
+            console.log("Visitor number " + generatedNumber + ", please proceed.");
+        }
+
+        function generateNextNumber(queue, callback) {
+
+            let currentNumber = queue[queue.length - 1];
+
+            let generatedNumber = currentNumber + 1;
+
+            queue.push(generatedNumber);
+            console.log("Current Queue visitor numbers => [" + queue + " ]");
+
+            callback(generatedNumber);
+        }
+
+        generateNextNumber(queueNumbers, callNumber);
+
+        console.log("Queue Numbers : " + queueNumbers);
+
+
+    </script>
+</body>
+
+</html>

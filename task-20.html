@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Panel Energy Calculator</title>
+</head>
+
+<body>
+    <h1>Solar Panel Energy Calculator</h1>
+
+    <script>
+        let installations = [
+            {customerName: "Mohammed", panels: 10, hours: 6},
+            {customerName: "FAthima", panels: 15, hours: 5},
+            {customerName: "Vimal", panels: 20, hours: 7}
+        ];
+
+        function calculatePower(panels) {
+            let powerPerPanel = 450;
+            let totalPower = panels * powerPerPanel;
+
+            return totalPower;
+        }
+
+        function calculateEnergy(power, hours) {
+            let dailyEnergy = (power * hours) / 1000;
+            return dailyEnergy;
+        }
+
+        function displayResult(customer, power, energy) {
+
+            console.log("Customer Name : " + customer);
+            console.log("Total Power   : " + power + " W");
+            console.log("Daily Energy  : " + energy + " kWh");
+            console.log("----------------------------");
+        }
+
+        function solarCalculator(installation, callback) {
+            let totalPower = calculatePower(installation.panels);
+            let dailyEnergy = calculateEnergy(totalPower, installation.hours);
+
+            callback(installation.customerName, totalPower, dailyEnergy);
+        }
+
+        for (let i = 0; i < installations.length; i++) {
+
+            solarCalculator(installations[i], displayResult);
+        }
+    </script>
+</body>
+
+</html>

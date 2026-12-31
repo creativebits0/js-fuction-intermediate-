@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> School Exam Eligibility</title>
+</head>
+
+<body>
+
+    <h1> School Exam Eligibility</h1>
+
+
+    <script>
+        let attendance = [
+            {name: "std1", stdAttendance: 70},
+            {name: "std2", stdAttendance: 80},
+            {name: "std3", stdAttendance: 90},
+            {name: "std4", stdAttendance: 60},
+            {name: "std5", stdAttendance: 85}
+        ];
+
+        function checkEligibility(stdAttendance) {
+
+            if (stdAttendance >= 80) {
+                return "Eligible";
+            }
+            else {
+                return "Not Eligible";
+            }
+        }
+
+        function checkAttendance(attendance) {
+
+            let eligibility = "";
+
+            for (let att of attendance) {
+
+                let result = checkEligibility(att.stdAttendance);
+
+                eligibility += att.name + " : " + result + "\n";
+            }
+
+            return eligibility;
+        }
+
+        let eligibleNames = checkAttendance(attendance);
+
+        console.log(eligibleNames);
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Table Allocation</title>
+</head>
+
+<body>
+    <h1>Restaurant Table Allocation</h1>
+
+    <script>
+        let availableTables = [true, false, true, true, false, false, false, true, true, false, false, false, true, false, false];
+        let noOfCustomers = 9;
+        let requiredTableCount = 0;
+        let updateAvailablityCount = 0;
+
+        function countAvailable() {
+            let availableTableCount = 0;
+            for (let table of availableTables) {
+                if (table === true) {
+                    availableTableCount++;
+                }
+            }
+
+            return availableTableCount;
+        }
+
+
+
+        function noOfTablesNeeded(count) {
+
+            requiredTableCount = Math.ceil(noOfCustomers / 4);
+            console.log("Required Tables : " + requiredTableCount);
+
+            if (count >= requiredTableCount) {
+                console.log(requiredTableCount + " table(s)are booked");
+
+                updateAvailablityCount = count - requiredTableCount;
+                let bookedCount = 0;
+
+                for (let i = 0; i < availableTables.length; i++) {
+                    if (availableTables[i] === true && bookedCount < requiredTableCount) {
+                        availableTables[i] = false;
+                        bookedCount++;
+                    }
+                }
+
+            } else {
+
+                console.log("Not enough available tables to book");
+
+                updateAvailablityCount = count;
+            }
+        }
+
+        let availableTableCount = countAvailable();
+
+        noOfTablesNeeded(availableTableCount);
+
+        console.log("Remaining available table count : " + updateAvailablityCount);
+
+        console.log("Updated Table Availability : ", availableTables);
+
+    </script>
+
+</body>
+
+</html>

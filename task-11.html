@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printing Shop Management</title>
+</head>
+
+<body>
+    <h1>Printing Shop Management</h1>
+
+    <script>
+        let colourPaperCount = 5;
+        let normalPaperCount = 40;
+
+        function colourPrint() {
+            let charge = 15;
+            let colourAmount = colourPaperCount * charge;
+
+            return colourAmount;
+        }
+
+        function normalPrint() {
+            let charge = 5;
+            let normalAmount = normalPaperCount * charge;
+
+            return normalAmount;
+        }
+
+        function finalAmount(normalPrint, colourPrint) {
+
+            let totalNormalAmount = normalPrint();
+            let totalColourAmount = colourPrint();
+
+            let totalAmount = totalNormalAmount + totalColourAmount;
+
+            console.log("------ Printing Invoice ------");
+            console.log("Normal Pages       : " + normalPaperCount);
+            console.log("Colour Pages       : " + colourPaperCount);
+            console.log("Normal Print Cost  : Rs. " + totalNormalAmount);
+            console.log("Colour Print Cost  : Rs. " + totalColourAmount);
+            console.log("-----------------------------------");
+            console.log("Final Amount       : Rs. " + totalAmount);
+
+            return totalAmount;
+        }
+
+
+       finalAmount(normalPrint, colourPrint);
+
+
+    </script>
+</body>
+
+</html>

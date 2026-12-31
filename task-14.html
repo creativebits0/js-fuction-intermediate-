@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> School Bus Route Management</title>
+</head>
+
+<body>
+    <h1> School Bus Route Management</h1>
+
+
+    <script>
+        let noOfStops = 5;
+
+        function busRoute(stops, pickupNotification) {
+            for (let i = 1; i <= stops; i++) {
+
+                pickupNotification(i);
+            }
+        }
+
+        function pickupNotification(stopNumber) {
+            console.log("Pickup location " + stopNumber + " reached.");
+        }
+
+        busRoute(noOfStops, pickupNotification);
+        
+    </script>
+</body>
+
+</html>
